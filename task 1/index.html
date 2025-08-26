@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <script defer src="index.js"></script>
+    <meta charset="utf-8">
+    <title>Modal з EventEmitter</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        button { padding: 8px 14px; margin: 6px; cursor: pointer; }
+
+
+        .modal {
+            position: fixed; inset: 0;
+            display: none; place-items: center;
+            background: rgba(0,0,0,.5);
+        }
+        .modal[open] { display: grid; }
+        .panel {
+            background: #fff; padding: 20px; border-radius: 8px; min-width: 280px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<button id="openBtn">Відкрити модалку</button>
+
+<div class="modal" id="modal">
+    <div class="panel">
+        <h2>Привіт </h2>
+        <p>EventEmitter.</p>
+        <button id="closeBtn">Закрити</button>
+    </div>
+</div>
+
+
+
+</body>
+</html>

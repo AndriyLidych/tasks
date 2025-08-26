@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><title>Child</title></head>
+<body>
+<h3>Child (iframe)</h3>
+
+<script>
+    console.log('[Child] iFrame loaded');
+    window.addEventListener('message', (e) => {
+        console.log('[Child] take from parent:', e.data);
+        window.parent.postMessage('hji parent i catch yours messagee.,', '*');
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><title>Parent</title></head>
+<body>
+<h2>Parent</h2>
+<button id="send">Надіслати у child</button>
+<iframe id="child" src="./child.html" style="width:100%;height:150px;border:1px solid #666"></iframe>
+
+<script>
+    const iframe = document.getElementById('child');
+    const btn = document.getElementById('send');
+
+    console.log('[Parent] loaded');
+
+    // коли iframe завантажився — шлемо перше повідомлення
+    iframe.addEventListener('load', () => {
+        console.log('[Parent] iframe loaded send hi');
+        iframe.contentWindow.postMessage('hi from parent!', '*');
+    });
+
+    // кнопка для ручного надсилання
+    btn.addEventListener('click', () => {
+        console.log('[Parent] button pushed');
+        iframe.contentWindow.postMessage('+1 email from parent!', '*');
+    });
+
+    // слухаємо відповідь від child
+    window.addEventListener('message', (e) => {
+        console.log('[Parent] take from child:', e.data);
+    });
+</script>
+</body>
+</html>

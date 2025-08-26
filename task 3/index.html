@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<input id="msg" placeholder="text">
+<ul id="log"></ul>
+
+<script>
+        const bc = new BroadcastChannel("chat");
+        const input = document.getElementById('msg');
+        const log = document.getElementById('log');
+        function add(msg) {
+        const li = document.createElement('li');
+        li.textContent = msg;
+        log.appendChild(li);
+    }
+        // sendingg
+        input.addEventListener('keydown', e => {
+        if (e.key === "Enter") {
+        bc.postMessage(input.value);
+        add("me: " + input.value);
+        input.value = "";
+    }
+    });
+        // from another tabs
+        bc.onmessage = e => {
+        add("another tab: " + e.data);
+    };
+
+</script>
+</body>
+</html>

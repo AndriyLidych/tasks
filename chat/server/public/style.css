@@ -1,0 +1,159 @@
+:root{
+    --bg:#0b1220;
+    --bg2:#111827;
+    --panel:rgba(255,255,255,.06);
+    --panel2:rgba(255,255,255,.04);
+    --border:rgba(255,255,255,.10);
+    --text:#e5e7eb;
+    --muted:#9ca3af;
+    --primary:#7c3aed;        /* фіолетовий акцент */
+    --ring:rgba(124,58,237,.5);
+    --bubble-left:#1f2937;     /* для чужих повідомлень */
+    --bubble-right:#3b82f6;    /* для своїх повідомлень */
+    --bubble-right-text:#ecf2ff;
+    --shadow:0 10px 25px rgba(0,0,0,.35);
+    --radius:14px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    color:var(--text);
+    background:
+            radial-gradient(1200px 600px at 10% 0%, #0e1726, transparent 60%),
+            radial-gradient(800px 400px at 100% 0%, #1b1a3a, transparent 60%),
+            linear-gradient(180deg, var(--bg), var(--bg2));
+}
+
+main{
+    min-height:100%;
+    max-width:920px;
+    margin:0 auto;
+    padding:24px;
+    display:grid;
+    grid-template-rows:auto 1fr auto auto auto;
+    gap:16px;
+}
+
+/* Панелі */
+.form-join,.form-msg,.user-list,.room-list,.activity,.chat-display{
+    backdrop-filter:saturate(140%) blur(8px);
+    -webkit-backdrop-filter:saturate(140%) blur(8px);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    background:var(--panel);
+    box-shadow:var(--shadow);
+}
+
+/* Форми */
+.form-join,.form-msg{
+    display:grid;
+    grid-template-columns:1fr 1fr auto;
+    gap:10px;
+    padding:12px;
+}
+.form-msg{ grid-template-columns:1fr auto; }
+
+input,button{
+    font:inherit;
+    border:1px solid var(--border);
+    background:var(--panel2);
+    color:var(--text);
+    border-radius:12px;
+    padding:12px 14px;
+    outline:none;
+    transition:border-color .15s, box-shadow .15s, transform .06s;
+}
+input::placeholder{ color:var(--muted); opacity:.9; }
+input:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 4px var(--ring);
+}
+button{
+    cursor:pointer;
+    background:linear-gradient(90deg, var(--primary), #4f46e5);
+    border:none;
+    font-weight:600;
+    letter-spacing:.2px;
+}
+button:hover{ transform:translateY(-1px); }
+button:active{ transform:translateY(0); box-shadow:none; }
+
+/* Лист чату */
+.chat-display{
+    display:flex;
+    flex-direction:column;
+    padding:10px;
+    overflow-y:auto;
+}
+
+/* Повідомлення (баббли) */
+.post{
+    display:grid;
+    grid-template-rows:auto auto;
+    max-width:68%;
+    border-radius:16px;
+    margin:8px 6px;
+    overflow:hidden;
+    animation:pop .18s ease-out;
+    border:1px solid var(--border);
+}
+.post--left{ align-self:flex-start; background:var(--bubble-left); }
+.post--right{ align-self:flex-end; background:var(--bubble-right); color:var(--bubble-right-text); }
+
+.post__header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    padding:8px 10px;
+    font-size:.85rem;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    opacity:.95;
+}
+/* тримаємо класи, але фон робимо прозорим */
+.post__header--user{ background:transparent; }
+.post__header--reply{ background:transparent; }
+.post__header--name{ font-weight:700; }
+.post__header--time{ font-size:.78rem; color:var(--muted); }
+.post--right .post__header--time{ color:rgba(255,255,255,.85); }
+
+.post__text{
+    padding:10px 12px 12px;
+    line-height:1.4;
+    color:inherit;
+}
+
+/* Інфо-панелі */
+.user-list,.room-list,.activity{
+    padding:10px 12px;
+    color:var(--muted);
+}
+.activity{ font-style:italic; }
+
+/* Красивий скрол тільки для чату */
+.chat-display::-webkit-scrollbar{ width:10px; }
+.chat-display::-webkit-scrollbar-track{ background:transparent; }
+.chat-display::-webkit-scrollbar-thumb{
+    background:rgba(255,255,255,.14);
+    border-radius:10px;
+    border:2px solid transparent;
+    background-clip:padding-box;
+}
+.chat-display{ scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.2) transparent; }
+
+/* Адаптив */
+@media (max-width:640px){
+    .form-join{ grid-template-columns:1fr; }
+    .form-msg{ grid-template-columns:1fr auto; }
+    .post{ max-width:86%; }
+}
+
+/* Анімація появи */
+@keyframes pop{
+    from{ transform:translateY(4px); opacity:0; }
+    to{ transform:translateY(0); opacity:1; }
+}
